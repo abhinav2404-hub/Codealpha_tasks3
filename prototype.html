@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17152b">
+  <meta name="description" content="Turn a feeling into an original piano sketch with SonaFlair.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SonaFlair — Music studio</title>
+  <link rel="stylesheet" href="prototype.css">
+  <link rel="stylesheet" href="auth.css">
+  <script src="prototype-engine.js" defer></script>
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <section class="auth-screen" id="authScreen" aria-labelledby="authHeading">
+    <div class="auth-showcase">
+      <a class="auth-brand" href="#signin" aria-label="SonaFlair home"><span class="auth-brand-mark" aria-hidden="true">♫</span> SonaFlair</a>
+      <div class="showcase-orbit orbit-one"></div><div class="showcase-orbit orbit-two"></div>
+      <div class="showcase-copy"><span class="showcase-kicker"><i></i> YOUR IDEAS, IN FULL COLOR</span><h1>Make room<br>for a little <em>magic.</em></h1><p>Start with a feeling. Leave with a melody that sounds like you.</p></div>
+      <div class="music-art" aria-hidden="true"><div class="music-art-glow"></div><div class="art-note note-a">♪</div><div class="art-note note-b">♫</div><div class="art-note note-c">♬</div><div class="art-wave"><i class="bar bar-1"></i><i class="bar bar-2"></i><i class="bar bar-3"></i><i class="bar bar-4"></i><i class="bar bar-5"></i><i class="bar bar-6"></i><i class="bar bar-7"></i><i class="bar bar-8"></i><i class="bar bar-9"></i><i class="bar bar-1"></i><i class="bar bar-2"></i><i class="bar bar-3"></i><i class="bar bar-4"></i><i class="bar bar-5"></i><i class="bar bar-6"></i><i class="bar bar-7"></i><i class="bar bar-8"></i><i class="bar bar-9"></i><i class="bar bar-1"></i><i class="bar bar-2"></i><i class="bar bar-3"></i><i class="bar bar-4"></i><i class="bar bar-5"></i><i class="bar bar-6"></i><i class="bar bar-7"></i><i class="bar bar-8"></i><i class="bar bar-9"></i><i class="bar bar-1"></i><i class="bar bar-2"></i><i class="bar bar-3"></i><i class="bar bar-4"></i><i class="bar bar-5"></i><i class="bar bar-6"></i></div><div class="art-caption"><span class="art-play">▶</span><span><b>A melody in the making</b><small>YOUR NEXT FAVORITE, MAYBE</small></span><span class="art-time">0:42</span></div></div>
+      <div class="showcase-footer"><span>COMPOSE WITHOUT LIMITS</span><span class="showcase-footer-dot">✳</span><span>KEEP IT ALL YOURS</span></div>
+    </div>
+    <div class="auth-panel"><div class="auth-card" id="signin">
+      <div class="mobile-auth-brand"><span class="auth-brand-mark" aria-hidden="true">♫</span> SonaFlair</div>
+      <div class="auth-heading"><span class="auth-overline">YOUR PERSONAL MUSIC STUDIO</span><h2 id="authHeading">Welcome back</h2><p id="authSubtitle">Pick up where your next melody begins.</p></div>
+      <div class="auth-modes" role="tablist" aria-label="Account access"><button class="auth-mode active" id="signInMode" type="button" role="tab" aria-selected="true" data-mode="signin">Sign in</button><button class="auth-mode" id="signUpMode" type="button" role="tab" aria-selected="false" data-mode="signup">Create account</button></div>
+      <form id="authForm" novalidate>
+        <label class="auth-label" for="authPhone">Phone number</label><div class="phone-field"><span class="phone-prefix" aria-hidden="true">＋</span><input id="authPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your phone number" maxlength="20" required></div>
+        <div class="password-label-row"><label class="auth-label" for="authPassword">Password</label><button class="forgot-link" id="forgotPassword" type="button">Forgot password?</button></div><div class="password-field"><input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" maxlength="128" required><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">◉</button></div>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+        <button class="auth-submit" id="authSubmit" type="submit"><span class="auth-submit-label">Sign in to studio</span><span class="auth-arrow" aria-hidden="true">→</span><span class="auth-spinner" aria-hidden="true"></span></button>
+      </form>
+      <div class="auth-divider"><span></span><b>OR CONTINUE WITH</b><span></span></div>
+      <button class="google-button" id="authGoogle" type="button"><span class="google-g" aria-hidden="true">G</span><span>Continue with Google</span><span class="google-arrow" aria-hidden="true">↗</span></button>
+      <p class="auth-privacy"><span aria-hidden="true">✦</span> Demo access only. No passwords or phone numbers are stored or sent.</p>
+      <p class="auth-backend-note">Sign-in, account creation, password recovery, and Google OAuth need a secure backend to work for real accounts.</p>
+    </div></div>
+  </section>
+  <div class="shell" id="appShell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#create" aria-label="SonaFlair home"><span class="brand-icon" aria-hidden="true">♫</span> SonaFlair <span class="tag">LOCAL DEMO</span></a>
+      <div class="side-nav-wrap">
+        <p class="nav-title">Workspace</p>
+        <nav class="nav" aria-label="Workspace">
+          <button class="nav-button active" data-page="Create" type="button"><span class="ico" aria-hidden="true">✳</span>Create music</button>
+          <button class="nav-button" data-page="Library" type="button"><span class="ico" aria-hidden="true">▤</span>My library</button>
+        </nav>
+      </div>
+      <div class="side-bottom">
+        <div class="privacy-card"><b>Private by default</b><p>Generation runs in this browser. Your prompt and saved tracks stay on this device.</p><div class="privacy-label"><span>LOCAL STORAGE</span><span aria-hidden="true">●</span></div></div>
+        <div class="profile"><div class="avatar" aria-hidden="true">♫</div><div class="profile-copy"><b>SonaFlair</b><small>Studio demo</small></div><button class="signout" id="signOut" type="button" aria-label="Sign out">↗</button></div>
+      </div>
+    </aside>
+
+    <main class="main" id="create">
+      <header class="top"><div class="crumb">Studio <span aria-hidden="true">/</span> <b id="crumb">Create music</b></div><div class="topright"><span class="badge"><i></i> Procedural demo engine</span><span class="help">Runs in your browser</span></div></header>
+      <section class="intro"><div><div class="eyebrow">YOUR MUSIC STUDIO <span class="eyebrow-dot"></span> PIANO SKETCHES</div><h1>Give an idea its own sound.</h1><p>Build a short piano piece around a mood, a key, and a pace.</p></div><button class="new" id="reset" type="button" aria-label="New creation"><span class="new-icon" aria-hidden="true">＋</span><span class="new-label">New creation</span></button></section>
+
+      <div class="layout">
+        <div class="primary-column">
+          <section class="card create-card" aria-labelledby="create-title">
+            <div class="cardhead"><div><span class="section-kicker">COMPOSE</span><h2 id="create-title">Choose a direction</h2></div><span class="step">ONE STEP</span></div>
+            <span class="field-label">Choose a style</span>
+            <div class="styles" id="styles" role="group" aria-label="Music style">
+              <button class="style selected" type="button" data-style="Classical" aria-pressed="true"><span class="symbol" aria-hidden="true">♬</span><b>Classical</b><small>Expressive · piano</small></button>
+              <button class="style" type="button" data-style="Cinematic" aria-pressed="false"><span class="symbol" aria-hidden="true">◒</span><b>Cinematic</b><small>Wide · emotional</small></button>
+              <button class="style" type="button" data-style="Ambient" aria-pressed="false"><span class="symbol" aria-hidden="true">☼</span><b>Ambient</b><small>Soft · spacious</small></button>
+              <button class="style" type="button" data-style="Lo-fi" aria-pressed="false"><span class="symbol" aria-hidden="true">▧</span><b>Lo-fi</b><small>Warm · relaxed</small></button>
+            </div>
+
+            <div class="controls">
+              <div class="control"><div class="control-head"><label for="creativity">Creativity</label><strong id="creativityValue">68%</strong></div><input class="range" id="creativity" type="range" min="0" max="100" value="68"><div class="range-labels"><span>STRUCTURED</span><span>EXPERIMENTAL</span></div></div>
+              <div class="control"><div class="control-head"><label for="length">Track length</label><strong id="lengthValue">~ 1 min</strong></div><select class="select" id="length"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option></select></div>
+              <div class="control"><div class="control-head"><label for="tempo">Tempo</label><strong id="tempoValue">96 BPM</strong></div><input class="range" id="tempo" type="range" min="50" max="180" value="96"><div class="range-labels"><span>50 BPM</span><span>180 BPM</span></div></div>
+              <div class="control"><div class="control-head"><label for="key">Key</label><strong>MAJOR</strong></div><select class="select" id="key"><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option><option>B</option></select></div>
+            </div>
+
+            <div class="prompt-head"><label class="field-label" for="prompt">Describe the feeling</label><span class="optional">OPTIONAL</span></div>
+            <textarea class="prompt" id="prompt" maxlength="240" placeholder="A quiet piano piece for watching rain move across the window…"></textarea>
+            <div class="prompt-ideas" role="group" aria-label="Prompt ideas"><span>TRY</span><button type="button" data-prompt="Rain tapping on a quiet window">Rainy window</button><button type="button" data-prompt="A warm walk at golden hour">Golden hour</button><button type="button" data-prompt="A calm space for deep focus">Quiet focus</button></div>
+            <div class="bottom-row"><span class="credits" id="promptCount">0 / 240 characters</span><button class="generate" id="generate" type="button"><span aria-hidden="true">✦</span> Generate music</button></div>
+            <p class="engine-note">This prototype uses a local procedural composer. It does not call the trained LSTM.</p>
+          </section>
+
+          <section class="card result" id="result" aria-labelledby="songName" aria-live="polite" hidden>
+            <div class="result-inner">
+              <div class="result-top"><div class="result-title"><div class="cover" aria-hidden="true">♫</div><div><b id="songName">New composition</b><small id="songMeta">Local demo · just now</small></div></div>
+                <div class="result-actions"><button class="icon-btn" id="rename" type="button" title="Rename track" aria-label="Rename track">✎</button><button class="icon-btn" id="save" type="button" title="Save track" aria-label="Save track" aria-pressed="false">♡</button></div>
+              </div>
+              <div class="playrow"><button class="play" id="play" type="button" aria-label="Play preview">▶</button><div class="wave" id="wave" aria-hidden="true"></div><span class="time" id="durationLabel">0:00 / 1:00</span></div>
+              <div class="result-foot"><span>LOCAL PROCEDURAL COMPOSITION</span><span><a class="download" href="#" id="downloadMidi">↓ &nbsp;MIDI</a> &nbsp;·&nbsp; <a class="download" href="#" id="downloadWav">↓ &nbsp;WAV</a></span></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="sidecol">
+          <section class="card sidecard" id="library" aria-labelledby="library-title"><div class="sidehead"><div><span class="section-kicker">YOUR MUSIC</span><h2 id="library-title">Recent creations</h2></div><button class="link" id="allCreations" type="button">View all</button></div><div class="library-filters" role="group" aria-label="Library filter"><button class="library-filter active" id="recentFilter" type="button" data-filter="recent" aria-pressed="true">Recent</button><button class="library-filter" id="savedFilter" type="button" data-filter="saved" aria-pressed="false">Saved <span id="savedCount">0</span></button></div><div class="recent" id="recent"></div><p id="emptyLibrary" class="empty-library">Your tracks will appear here after you create one.</p></section>
+          <section class="card sidecard tip"><div class="tip-icon" aria-hidden="true">✧</div><b>A little prompt goes a long way</b><p>Try describing a place, a memory, or the weather. It helps shape a different musical phrase.</p></section>
+        </aside>
+      </div>
+      <div class="footnote">SONAFLAIR · SELF-CONTAINED BROWSER PROTOTYPE · MODEL CHECKPOINT NOT CONNECTED</div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
